@@ -1,0 +1,45 @@
+# Kotoba Path (ことば道) - Apache Config for Bluehost Shared Hosting
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Preserve Authorization header for PHP Bearer auth
+  RewriteCond %{HTTP:Authorization} .
+  RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+  # Block direct web access to SQL schema, TTS cache files, and internal PHP files
+  RewriteRule ^sql/ - [F,L]
+  RewriteRule ^api/tts_cache/ - [F,L]
+  RewriteRule ^api/config(\.example)?\.php$ - [F,L]
+  RewriteRule ^api/db\.php$ - [F,L]
+
+  # Pass through real files, directories, and /api/ endpoints
+  RewriteRule ^api/ - [L]
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # SPA fallback
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # Ensure service worker and manifest always stay fresh
+  <FilesMatch "^(index\.html|sw\.js|registerSW\.js|manifest\.webmanifest)$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </FilesMatch>
+
+  # Long-term cache for fingerprinted assets
+  <FilesMatch "\.(js|css|png|jpg|jpeg|svg|webp|woff2?)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+  AddType application/javascript .js
+</IfModule>

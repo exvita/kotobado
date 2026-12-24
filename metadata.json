@@ -1,0 +1,6 @@
+{
+  "name": "ことば道 · 大家的日本语闯关背词",
+  "description": "覆盖《大家的日本语》初级第一册全部25课的艾宾浩斯遗忘曲线日语背词应用，包含假名拼写、双模连连看、听音辨意与课末验收战，支持离线PWA、语音发音、统计图表、暗黑模式、桌面小组件及Bluehost共享主机PHP/MySQL云同步。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

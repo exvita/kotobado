@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>ことば道 · 大家的日本语闯关背词</title>
+    <meta name="description" content="覆盖《大家的日本语》初级第一册全部25课完整词汇的艾宾浩斯日语背词应用，含切词忍者、假名气泡连线、立体日语麻将与词汇2048，随机切换20大日本名景矢量背景，离线可用、无需API Key。" />
+    <meta property="og:title" content="ことば道 · 大家的日本语闯关背词" />
+    <meta property="og:description" content="科学艾宾浩斯复习曲线 × 游戏闯关模式，覆盖《大家的日本语》初级 I 第 1–25 课。" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#F6F7F9" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="ことば道" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=M+PLUS+Rounded+1c:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+JP:wght@400;600;700&family=Noto+Serif+SC:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        try {
+          var legacy = localStorage.getItem('kotoba_theme') || 'system';
+          var eff = localStorage.getItem('kotoba_theme_effect');
+          var scheme = localStorage.getItem('kotoba_color_scheme');
+          if (!eff) {
+            eff = legacy === 'christmas' ? 'christmas' : legacy === 'sheep' ? 'sheep' : 'classic';
+          }
+          if (!scheme) {
+            scheme = legacy === 'christmas' ? 'dark' : legacy === 'sheep' ? 'light' : legacy;
+          }
+          var f = localStorage.getItem('kotoba_font') || 'sans';
+          var s = localStorage.getItem('kotoba_fontsize') || 'md';
+          var el = document.documentElement;
+          el.setAttribute('data-effect', eff);
+          el.setAttribute('data-font', f);
+          el.setAttribute('data-fontsize', s);
+          var dark =
+            scheme === 'dark' ||
+            (scheme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (dark) el.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="theme-shell-bg text-[#1D2735] dark:text-[#E8EEF6] antialiased transition-colors duration-200">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
